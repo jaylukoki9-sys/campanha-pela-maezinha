@@ -1,0 +1,6 @@
+{
+  "name": "Campanha pela Mãezinha — Cadeira de Rodas e Fisioterapia",
+  "description": "Landing page solidária de angariação de fundos em Português de Angola para ajudar a Mãezinha, em Luanda, a conseguir uma cadeira de rodas e consultas de fisioterapia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

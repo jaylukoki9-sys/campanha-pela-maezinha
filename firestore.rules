@@ -1,0 +1,234 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Rede de segurança global: negação por omissão
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ========================================================================
+    // FUNÇÕES AUXILIARES GLOBAIS
+    // ========================================================================
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'jaylukoki9@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // ========================================================================
+    // VALIDAÇÃO ESTRUTURAL DE ENTIDADES
+    // ========================================================================
+    function isValidDonation(data) {
+      return data.keys().hasAll(['valor', 'confirmada', 'criadoEm', 'atualizadoEm', 'criadoPorUid'])
+        && data.keys().hasOnly([
+          'nome',
+          'valor',
+          'mensagem',
+          'referencia',
+          'confirmada',
+          'criadoEm',
+          'confirmadaEm',
+          'atualizadoEm',
+          'criadoPorUid'
+        ])
+        && (!('nome' in data) || (data.nome is string && data.nome.size() <= 80))
+        && data.valor is number
+        && data.valor >= 100
+        && data.valor <= 100000000
+        && (!('mensagem' in data) || (data.mensagem is string && data.mensagem.size() <= 280))
+        && (!('referencia' in data) || (data.referencia is string && data.referencia.size() <= 32))
+        && data.confirmada is bool
+        && data.criadoEm is timestamp
+        && (!('confirmadaEm' in data) || data.confirmadaEm is timestamp)
+        && data.atualizadoEm is timestamp
+        && data.criadoPorUid is string
+        && data.criadoPorUid.size() >= 1
+        && data.criadoPorUid.size() <= 128;
+    }
+
+    function isValidComprovativo(data) {
+      return data.keys().hasAll([
+          'valor',
+          'ficheiroNome',
+          'ficheiroTipo',
+          'ficheiroTamanhoBytes',
+          'estado',
+          'criadoEm',
+          'atualizadoEm'
+        ])
+        && data.keys().hasOnly([
+          'nome',
+          'valor',
+          'referencia',
+          'mensagem',
+          'ficheiroNome',
+          'ficheiroTipo',
+          'ficheiroTamanhoBytes',
+          'estado',
+          'criadoEm',
+          'atualizadoEm'
+        ])
+        && (!('nome' in data) || (data.nome is string && data.nome.size() <= 80))
+        && data.valor is number
+        && data.valor >= 100
+        && data.valor <= 100000000
+        && (!('referencia' in data) || (data.referencia is string && data.referencia.size() <= 32))
+        && (!('mensagem' in data) || (data.mensagem is string && data.mensagem.size() <= 280))
+        && data.ficheiroNome is string
+        && data.ficheiroNome.size() >= 1
+        && data.ficheiroNome.size() <= 160
+        && data.ficheiroTipo in ['application/pdf', 'image/jpeg', 'image/png', 'image/webp']
+        && data.ficheiroTamanhoBytes is number
+        && data.ficheiroTamanhoBytes >= 1
+        && data.ficheiroTamanhoBytes <= 5242880
+        && data.estado in ['pendente', 'confirmado', 'rejeitado']
+        && data.criadoEm is timestamp
+        && data.atualizadoEm is timestamp;
+    }
+
+    function isValidCampaignConfig(data) {
+      return data.keys().hasAll(['baseArrecadadoKz', 'baseDoadores', 'metaKz', 'atualizadoEm'])
+        && data.keys().hasOnly(['baseArrecadadoKz', 'baseDoadores', 'metaKz', 'atualizadoEm'])
+        && data.baseArrecadadoKz is number
+        && data.baseArrecadadoKz >= 0
+        && data.baseArrecadadoKz <= 1000000000
+        && data.baseDoadores is number
+        && data.baseDoadores >= 0
+        && data.baseDoadores <= 1000000
+        && data.metaKz is number
+        && data.metaKz >= 1000
+        && data.metaKz <= 1000000000
+        && data.atualizadoEm is timestamp;
+    }
+
+    // ========================================================================
+    // REGRAS POR COLECÇÃO
+    // ========================================================================
+    match /doacoes/{doacaoId} {
+      // Visitantes lêem apenas doações confirmadas; admin lê todas (confirmadas e pendentes)
+      allow get: if (isValidId(doacaoId) && existing().confirmada == true) || isAdmin();
+      allow list: if existing().confirmada == true || isAdmin();
+
+      allow create: if isAdmin()
+        && isValidId(doacaoId)
+        && isValidDonation(incoming())
+        && incoming().criadoPorUid == request.auth.uid
+        && incoming().criadoEm == request.time
+        && incoming().atualizadoEm == request.time
+        && (
+          (incoming().confirmada == false && !('confirmadaEm' in incoming())) ||
+          (incoming().confirmada == true && incoming().confirmadaEm == request.time)
+        );
+
+      allow update: if isAdmin()
+        && isValidId(doacaoId)
+        && isValidDonation(incoming())
+        && incoming().criadoPorUid == existing().criadoPorUid
+        && incoming().criadoEm == existing().criadoEm
+        && incoming().atualizadoEm == request.time
+        && (
+          // Acção 1: Confirmar uma doação pendente
+          (
+            existing().confirmada == false
+            && incoming().confirmada == true
+            && incoming().confirmadaEm == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly(['confirmada', 'confirmadaEm', 'atualizadoEm'])
+          )
+          ||
+          // Acção 2: Edição administrativa com integridade temporal em confirmadaEm
+          (
+            (
+              (incoming().confirmada == false && !('confirmadaEm' in incoming())) ||
+              (existing().confirmada == false && incoming().confirmada == true && incoming().confirmadaEm == request.time) ||
+              (existing().confirmada == true && incoming().confirmada == true && incoming().confirmadaEm == existing().confirmadaEm)
+            )
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'nome',
+              'valor',
+              'mensagem',
+              'referencia',
+              'confirmada',
+              'confirmadaEm',
+              'atualizadoEm'
+            ])
+          )
+        );
+
+      allow delete: if isAdmin() && isValidId(doacaoId);
+    }
+
+    match /comprovativos/{comprovativoId} {
+      // Apenas administradores verificados podem ler ou listar comprovativos (isolamento de PII)
+      allow get, list: if isAdmin();
+
+      // Doadores públicos podem submeter um comprovativo validado sempre com estado 'pendente'
+      allow create: if isValidId(comprovativoId)
+        && isValidComprovativo(incoming())
+        && incoming().estado == 'pendente'
+        && incoming().criadoEm == request.time
+        && incoming().atualizadoEm == request.time;
+
+      // Apenas administradores verificados podem confirmar/rejeitar um comprovativo
+      allow update: if isAdmin()
+        && isValidId(comprovativoId)
+        && isValidComprovativo(incoming())
+        && incoming().criadoEm == existing().criadoEm
+        && incoming().atualizadoEm == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['estado', 'atualizadoEm']);
+
+      allow delete: if isAdmin() && isValidId(comprovativoId);
+    }
+
+    match /campanha/{configId} {
+      allow get: if configId == 'estado';
+      allow list: if false;
+
+      allow create: if isAdmin()
+        && configId == 'estado'
+        && isValidCampaignConfig(incoming())
+        && incoming().atualizadoEm == request.time;
+
+      allow update: if isAdmin()
+        && configId == 'estado'
+        && isValidCampaignConfig(incoming())
+        && incoming().atualizadoEm == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'baseArrecadadoKz',
+          'baseDoadores',
+          'metaKz',
+          'atualizadoEm'
+        ]);
+
+      allow delete: if false;
+    }
+
+    match /admins/{uid} {
+      allow get: if isVerifiedUser() && isValidId(uid) && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+  }
+}

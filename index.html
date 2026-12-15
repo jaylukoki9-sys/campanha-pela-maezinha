@@ -1,0 +1,3677 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajude a Mãezinha a voltar a ter autonomia | Luanda, Angola</title>
+  <meta name="description" content="Há 11 anos a Mãezinha perdeu a força nas pernas após o parto no Hospital dos Cajueiros. Com a sua ajuda, podemos garantir uma cadeira de rodas e fisioterapia." />
+
+  <!-- Meta tags Open Graph para partilha no WhatsApp, Facebook e Instagram -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_AO" />
+  <meta property="og:title" content="Ela só quer voltar a caminhar." />
+  <meta property="og:description" content="Depois do parto no Hospital dos Cajueiros, há 11 anos, a Mãezinha deixou de conseguir ficar de pé. Ajude-nos a oferecer-lhe uma cadeira de rodas e fisioterapia." />
+  <!-- SUBSTITUIR PELA LIGAÇÃO COMPLETA DA FOTO DE PARTILHA (1200x630px recomendado) -->
+  <meta property="og:image" content="" />
+  <meta property="og:url" content="" />
+
+  <!-- Meta tags para Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ela só quer voltar a caminhar." />
+  <meta name="twitter:description" content="Ajude a Mãezinha, em Luanda, a conseguir uma cadeira de rodas e consultas de fisioterapia." />
+
+  <!-- Pré-carregamento prioritário dos recursos visuais acima da dobra -->
+  <link rel="preload" as="image" href="/assets/aistudio/vsl_poster.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="/assets/aistudio/images__1__7a11a4a2.jpg" fetchpriority="high" />
+  <link rel="dns-prefetch" href="https://firestore.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </noscript>
+
+  <style>
+    /* ==========================================================================
+       VARIÁVEIS DE DESIGN (ESTRUTURA CONTRASTADA: ESCURO + CLARO + VERDE)
+       ========================================================================== */
+    :root {
+      --cor-escuro: #0A0C0B;
+      --cor-escuro-cartao: #121513;
+      --cor-escuro-borda: rgba(255, 255, 255, 0.14);
+
+      --cor-fundo: #F4F5F4;
+      --cor-superficie: #FFFFFF;
+      --cor-borda: #E4E7E5;
+
+      --cor-texto: #111412;
+      --cor-texto-suave: #565F5A;
+      --cor-texto-claro: #FFFFFF;
+      --cor-texto-claro-suave: #B8C0BC;
+
+      --cor-verde: #16803C;
+      --cor-verde-hover: #116630;
+      --cor-verde-claro: #22A552;
+      --cor-verde-suave: #ECFDF3;
+      --cor-verde-borda: #BCE9CB;
+
+      --fonte-titulo: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --fonte-editorial: 'Fraunces', Georgia, serif;
+      --fonte-corpo: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --fonte-mono: 'JetBrains Mono', monospace;
+
+      --raio-cartao: 22px;
+      --raio-botao: 14px;
+      --sombra-cartao: 0 8px 28px -12px rgba(17, 20, 18, 0.08);
+      --largura-max: 760px;
+    }
+
+    /* ==========================================================================
+       BASE E RESET
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+    }
+
+    body {
+      font-family: var(--fonte-corpo);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px; /* Espaço para o botão fixo em baixo */
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--cor-verde-claro);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--largura-max);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       CABEÇALHO SUPERIOR (BARRA BRANCA LIMPA COMO NA REFERÊNCIA)
+       ========================================================================== */
+    .cabecalho {
+      background-color: var(--cor-superficie);
+      border-bottom: 1px solid var(--cor-borda);
+    }
+
+    .cabecalho-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 58px;
+    }
+
+    .organizador-lockup {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      color: var(--cor-texto);
+      min-width: 0;
+    }
+
+    .organizador-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--cor-escuro);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 2px solid #1D9BF0;
+    }
+
+    .organizador-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .organizador-nome-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .organizador-nome {
+      font-weight: 700;
+      font-size: 0.98rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .selo-verificado {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      color: #1D9BF0;
+    }
+
+    .cabecalho-direita {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .nav-desktop {
+        display: flex;
+      }
+    }
+
+    .nav-desktop a {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--cor-texto-suave);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-desktop a:hover {
+      color: var(--cor-texto);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* ==========================================================================
+       BOTÕES PADRÃO
+       ========================================================================== */
+    .btn-verde {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 22px;
+      border-radius: var(--raio-botao);
+      background-color: var(--cor-verde);
+      color: #FFFFFF;
+      font-size: 1.04rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-verde:hover {
+      background-color: var(--cor-verde-hover);
+    }
+
+    .btn-verde:active {
+      transform: scale(0.985);
+    }
+
+    .seccao-cta-wrap {
+      margin-top: 20px;
+    }
+
+    .btn-escuro {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 22px;
+      border-radius: var(--raio-botao);
+      background-color: var(--cor-escuro);
+      color: #FFFFFF;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      transition: background-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-escuro:hover {
+      background-color: #1E2421;
+    }
+
+    .btn-secundario {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background-color: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      color: var(--cor-texto);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.16s ease;
+    }
+
+    .btn-secundario:hover {
+      background-color: var(--cor-fundo);
+    }
+
+    /* ==========================================================================
+       1. HERO ESCURO (EXACTO À REFERÊNCIA)
+       ========================================================================== */
+    .hero-escuro {
+      background-color: var(--cor-escuro);
+      color: var(--cor-texto-claro);
+      padding: 28px 0 36px;
+      text-align: center;
+    }
+
+    .hero-titulo {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(1.85rem, 5.4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      text-wrap: balance;
+      margin-bottom: 22px;
+    }
+
+    /* Moldura de foto / VSL centrada no Hero escuro */
+    .hero-media-moldura {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #000000;
+      border: 1px solid var(--cor-escuro-borda);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-media-moldura img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-media-moldura video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background-color: #000000;
+    }
+
+    .hero-video-play-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border: none;
+      padding: 0;
+      background: rgba(0, 0, 0, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.22s ease, background-color 0.22s ease;
+    }
+
+    .hero-video-play-overlay:hover {
+      background: rgba(0, 0, 0, 0.14);
+    }
+
+    .hero-video-play-overlay:hover .hero-icone-circulo {
+      transform: scale(1.06);
+      background-color: var(--cor-verde-hover);
+    }
+
+    .hero-video-play-overlay.oculto {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .hero-icone-circulo {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background-color: var(--cor-verde);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(22, 128, 60, 0.45);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .hero-video-buffering {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      background: rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-video-buffering.visivel {
+      display: flex;
+    }
+
+    .hero-video-spinner {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #FFFFFF;
+      animation: vslSpin 0.65s linear infinite;
+    }
+
+    @keyframes vslSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-cta-wrap {
+      margin-bottom: 0;
+    }
+
+    .hero-texto-abaixo {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--cor-texto-claro-suave);
+      max-width: 52ch;
+      margin: 0 auto 20px;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       SECÇÕES CLARAS COM ESPAÇAMENTO CONSISTENTE
+       ========================================================================== */
+    .seccao {
+      padding: 36px 0;
+    }
+
+    .seccao + .seccao {
+      border-top: 1px solid var(--cor-borda);
+    }
+
+    .kicker-verde {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cor-verde);
+      margin-bottom: 8px;
+    }
+
+    .titulo-grande {
+      font-family: var(--fonte-editorial);
+      font-size: clamp(1.65rem, 4.5vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--cor-texto);
+      text-wrap: balance;
+      margin-bottom: 18px;
+    }
+
+    /* ==========================================================================
+       2. A HISTÓRIA (BOTÃO EXPANSÍVEL + TEXTO + CARTÃO ESCURO DE DESTAQUE)
+       ========================================================================== */
+    .btn-ler-historia {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      background-color: var(--cor-verde);
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+      transition: background-color 0.16s ease;
+    }
+
+    .btn-ler-historia:hover {
+      background-color: var(--cor-verde-hover);
+    }
+
+    .btn-ler-historia svg {
+      transition: transform 0.2s ease;
+    }
+
+    .btn-ler-historia[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .historia-texto {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .historia-texto.recolhida {
+      display: none;
+    }
+
+    .historia-texto p {
+      font-size: 1.02rem;
+      line-height: 1.68;
+      color: var(--cor-texto);
+    }
+
+    .citacao-meio {
+      padding: 16px 0;
+      border-top: 1px solid var(--cor-borda);
+      border-bottom: 1px solid var(--cor-borda);
+      font-family: var(--fonte-editorial);
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--cor-texto);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    /* Cartão escuro de destaque (idêntico à imagem 4) */
+    .cartao-destaque-escuro {
+      background-color: var(--cor-escuro);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: var(--sombra-cartao);
+    }
+
+    .cartao-destaque-escuro h3 {
+      font-family: var(--fonte-editorial);
+      font-size: clamp(1.38rem, 3.8vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.25;
+      text-wrap: balance;
+      margin-bottom: 12px;
+    }
+
+    .cartao-destaque-escuro p {
+      font-size: 0.95rem;
+      color: var(--cor-texto-claro-suave);
+      max-width: 48ch;
+      margin: 0 auto 22px;
+      line-height: 1.55;
+    }
+
+    .cartao-destaque-accoes {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-branco {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 22px;
+      border-radius: var(--raio-botao);
+      background-color: #FFFFFF;
+      color: var(--cor-texto);
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      transition: background-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-branco:hover {
+      background-color: #EEF1EF;
+    }
+
+    .btn-branco:active {
+      transform: scale(0.985);
+    }
+
+    /* ==========================================================================
+       3. O QUE ELA PRECISA AGORA (2 CARTÕES COM ÍCONES)
+       ========================================================================== */
+    .grade-necessidades {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .grade-necessidades {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .cartao-branco {
+      background-color: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio-cartao);
+      padding: 22px;
+      box-shadow: var(--sombra-cartao);
+    }
+
+    .necessidade-topo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .icone-verde-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--cor-verde-suave);
+      border: 1px solid var(--cor-verde-borda);
+      color: var(--cor-verde);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cartao-necessidade h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--cor-texto);
+    }
+
+    .cartao-necessidade p {
+      font-size: 0.94rem;
+      color: var(--cor-texto-suave);
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
+
+    .lista-pontos {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--cor-texto);
+      border-top: 1px solid var(--cor-borda);
+      padding-top: 10px;
+    }
+
+    .lista-pontos li {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .lista-pontos li::before {
+      content: "✓";
+      color: var(--cor-verde);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       4. BARRA DE PROGRESSO DA META (EXACTO À IMAGEM 3 E 4)
+       ========================================================================== */
+    .meta-cabecalho-central {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .chip-doadores {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--cor-verde-borda);
+      background-color: var(--cor-superficie);
+      color: var(--cor-verde);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .meta-titulo-central {
+      font-size: clamp(1.5rem, 4.5vw, 2.05rem);
+      font-weight: 800;
+      color: var(--cor-texto);
+      margin-bottom: 6px;
+    }
+
+    .meta-sub-central {
+      font-size: 0.96rem;
+      color: var(--cor-texto-suave);
+    }
+
+    .meta-sub-central strong {
+      color: var(--cor-verde);
+    }
+
+    .cartao-progresso {
+      background-color: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: var(--sombra-cartao);
+    }
+
+    .progresso-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cor-verde);
+      margin-bottom: 4px;
+    }
+
+    .progresso-percentagem-gigante {
+      font-size: clamp(2.4rem, 8vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--cor-verde);
+      margin-bottom: 4px;
+    }
+
+    .progresso-frase-meta {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--cor-texto);
+      margin-bottom: 16px;
+    }
+
+    .progresso-rotulo-pequeno {
+      font-size: 0.88rem;
+      color: var(--cor-texto-suave);
+    }
+
+    .progresso-valor-destaque {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--cor-verde);
+      margin-bottom: 12px;
+    }
+
+    .barra-trilho {
+      position: relative;
+      width: 100%;
+      height: 28px;
+      border-radius: 999px;
+      background-color: #E7EAE8;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .barra-preenchimento {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #169C48 0%, #2BD466 100%);
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.35);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .barra-texto-interno {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding-left: 14px;
+      color: #FFFFFF;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+      font-size: 0.8rem;
+      font-weight: 800;
+      pointer-events: none;
+    }
+
+    .barra-legenda {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--cor-texto-suave);
+      margin-bottom: 20px;
+    }
+
+    .barra-legenda-esquerda {
+      color: var(--cor-verde);
+      font-weight: 700;
+    }
+
+    .cartoes-metricas-empilhados {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .metrica-bloco {
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 1px solid var(--cor-borda);
+      background-color: var(--cor-superficie);
+    }
+
+    .metrica-bloco.destaque-verde {
+      background-color: var(--cor-verde-suave);
+      border-color: var(--cor-verde-borda);
+    }
+
+    .metrica-bloco-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--cor-texto);
+      margin-bottom: 4px;
+    }
+
+    .metrica-bloco.destaque-verde .metrica-bloco-label {
+      color: var(--cor-verde);
+    }
+
+    .metrica-bloco-valor {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--cor-texto);
+      margin-bottom: 2px;
+    }
+
+    .metrica-bloco-sub {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--cor-texto);
+    }
+
+    /* ==========================================================================
+       5. COMO DOAR (EXACTO À IMAGEM 2 + MODAL MULTICAIXA)
+       ========================================================================== */
+    .cartao-doacao {
+      background-color: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: 24px;
+      padding: 24px 18px;
+      box-shadow: var(--sombra-cartao);
+    }
+
+    .doacao-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .doacao-topo h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--cor-texto);
+    }
+
+    .doacao-valor-topo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--cor-verde);
+      white-space: nowrap;
+    }
+
+    .grade-valores {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 12px;
+      margin-bottom: 16px;
+    }
+
+    .btn-valor {
+      position: relative;
+      min-height: 58px;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1.5px solid var(--cor-borda);
+      background-color: var(--cor-superficie);
+      color: var(--cor-texto);
+      font-size: 1.04rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+
+    .btn-valor:hover {
+      border-color: var(--cor-verde);
+    }
+
+    .btn-valor.activo {
+      border: 2px solid var(--cor-verde);
+      background-color: var(--cor-verde-suave);
+      color: var(--cor-texto);
+    }
+
+    .tag-flutuante {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tag-verde {
+      background-color: var(--cor-verde);
+    }
+
+    .tag-escura {
+      background-color: var(--cor-escuro);
+    }
+
+    .tag-escura .estrela-verde {
+      color: #22C55E;
+    }
+
+    .btn-outro-valor {
+      width: 100%;
+      min-height: 76px;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1.5px dashed #CFD6D2;
+      background-color: transparent;
+      color: var(--cor-texto);
+      font-size: 0.96rem;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      margin-bottom: 18px;
+      transition: border-color 0.16s ease;
+    }
+
+    .btn-outro-valor strong {
+      color: var(--cor-verde);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .btn-outro-valor:hover {
+      border-color: var(--cor-verde);
+    }
+
+    .campo-outro-valor {
+      display: none;
+      margin-bottom: 16px;
+    }
+
+    .campo-outro-valor.visivel {
+      display: block;
+    }
+
+    .input-kz-wrap {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--cor-verde);
+      border-radius: 12px;
+      padding: 0 14px;
+      min-height: 48px;
+      background-color: #FFFFFF;
+    }
+
+    .input-kz-wrap input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: var(--fonte-mono);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--cor-texto);
+      outline: none;
+    }
+
+    .resumo-linha {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0 18px;
+      border-top: 1px solid var(--cor-borda);
+      font-size: 0.98rem;
+      color: var(--cor-texto-suave);
+    }
+
+    .resumo-linha strong {
+      color: var(--cor-texto);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .accoes-doacao {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .aviso-seleccao-valor {
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background-color: var(--cor-verde-suave);
+      border: 1px solid var(--cor-verde-borda);
+      color: var(--cor-verde);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .cartao-doacao.destaque-seleccao {
+      border-color: var(--cor-verde);
+      box-shadow: 0 0 0 4px rgba(22, 128, 60, 0.14), var(--sombra-cartao);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Modal de Pagamento por Referência Multicaixa (abre ao clicar em DOAR AGORA) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(10, 12, 11, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.aberto {
+      display: flex;
+    }
+
+    .modal-pagamento {
+      width: 100%;
+      max-width: 440px;
+      max-height: calc(100dvh - 28px);
+      overflow-y: auto;
+      background-color: #FFFFFF;
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      animation: modalEntrar 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalEntrar {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-topo {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 20px 14px;
+    }
+
+    .modal-titulo {
+      font-size: 1.32rem;
+      font-weight: 800;
+      line-height: 1.22;
+      color: var(--cor-texto);
+    }
+
+    .modal-fechar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #F0F2F1;
+      color: #4A524D;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .modal-fechar:hover {
+      background-color: #E2E6E4;
+      color: var(--cor-texto);
+    }
+
+    .modal-banner-paypay {
+      background-color: #4E4BFF;
+      color: #FFFFFF;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-paypay-svg {
+      display: block;
+      height: 36px;
+      width: auto;
+    }
+
+    .modal-corpo {
+      padding: 18px 18px 20px;
+    }
+
+    .modal-caixa-creme {
+      background-color: #FAF8F2;
+      border: 1px solid #EFECE2;
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .modal-lista-dados {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .modal-item-dado {
+      background-color: #FFFFFF;
+      border: 1px solid #EAE7DD;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-dado-info {
+      min-width: 0;
+    }
+
+    .modal-dado-etiqueta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #5C6460;
+      margin-bottom: 2px;
+    }
+
+    .modal-dado-valor {
+      font-family: var(--fonte-mono);
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--cor-texto);
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .btn-copiar-modal {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background-color: #FFFFFF;
+      border: 1px solid #D9DDD9;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--cor-texto);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .btn-copiar-modal:hover {
+      border-color: var(--cor-verde);
+    }
+
+    .btn-copiar-modal.copiado {
+      background-color: var(--cor-verde);
+      border-color: var(--cor-verde);
+      color: #FFFFFF;
+    }
+
+    .modal-instrucoes {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 2px 2px 4px;
+    }
+
+    .modal-instrucao-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #252B28;
+    }
+
+    .modal-instrucao-item svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: #252B28;
+    }
+
+    .modal-garantia {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 16px 2px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--cor-verde);
+    }
+
+    .modal-garantia svg {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .btn-comprovativo-modal {
+      width: 100%;
+      min-height: 56px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background-color: var(--cor-verde);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.3;
+      display: grid;
+      grid-template-columns: 18px 1fr 18px;
+      align-items: center;
+      text-align: center;
+      transition: background-color 0.16s ease, transform 0.1s ease;
+    }
+
+    .btn-comprovativo-modal:hover {
+      background-color: var(--cor-verde-hover);
+    }
+
+    .btn-comprovativo-modal:active {
+      transform: scale(0.985);
+    }
+
+    .btn-comprovativo-modal-texto {
+      grid-column: 2;
+    }
+
+    .btn-comprovativo-modal-seta {
+      grid-column: 3;
+      justify-self: end;
+      font-size: 1.05rem;
+    }
+
+    /* ==========================================================================
+       6. PARA ONDE VAI O DINHEIRO (TRANSPARÊNCIA)
+       ========================================================================== */
+    .grade-transparencia {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grade-transparencia {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .cartao-transparencia {
+      background-color: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .cartao-transparencia-num {
+      font-weight: 800;
+      color: var(--cor-verde);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .cartao-transparencia h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cartao-transparencia p {
+      font-size: 0.88rem;
+      color: var(--cor-texto-suave);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       7. MURAL DE SOLIDARIEDADE / ÚLTIMAS DOAÇÕES (EXACTO ÀS IMAGENS 5, 6, 7)
+       ========================================================================== */
+    .mural-cabecalho {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .mural-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid #22C55E;
+      background: linear-gradient(90deg, #16A34A 0%, #2BD466 100%);
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.28);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.14);
+      margin-bottom: 12px;
+    }
+
+    .mural-titulo {
+      font-size: clamp(1.55rem, 4.5vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--cor-texto);
+      text-wrap: balance;
+    }
+
+    .lista-doacoes {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .cartao-doador {
+      background-color: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--sombra-cartao);
+    }
+
+    .doador-topo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .doador-identidade {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .doador-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: #F0F2F1;
+      border: 1px solid var(--cor-borda);
+      color: var(--cor-texto);
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .doador-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .doador-avatar img.foco-topo {
+      object-position: center 8%;
+    }
+
+    .doador-avatar.escuro {
+      background-color: var(--cor-escuro);
+      color: #FFFFFF;
+      border-color: var(--cor-escuro);
+    }
+
+    .doador-nome {
+      font-family: var(--fonte-editorial);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cor-texto);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .doador-valor {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--cor-verde);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .doador-mensagem {
+      font-family: var(--fonte-editorial);
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--cor-texto);
+      margin-bottom: 14px;
+    }
+
+    .doador-rodape {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--cor-borda);
+      font-size: 0.82rem;
+    }
+
+    .doador-confirmado {
+      color: var(--cor-verde);
+      font-weight: 700;
+    }
+
+    .doador-ref {
+      font-family: var(--fonte-mono);
+      color: #828A86;
+      font-size: 0.78rem;
+    }
+
+    /* ==========================================================================
+       8. FAQ CURTO
+       ========================================================================== */
+
+    .lista-faq {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background-color: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .faq-pergunta {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--cor-texto);
+    }
+
+    .faq-icone {
+      font-size: 1.25rem;
+      color: var(--cor-verde);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.aberto .faq-icone {
+      transform: rotate(45deg);
+    }
+
+    .faq-resposta {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 0.92rem;
+      color: var(--cor-texto-suave);
+      line-height: 1.6;
+    }
+
+    .faq-item.aberto .faq-resposta {
+      display: block;
+    }
+
+    .faq-destino-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .faq-destino-item {
+      padding-top: 8px;
+      border-top: 1px solid var(--cor-borda);
+    }
+
+    .faq-destino-item:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .faq-destino-item strong {
+      display: block;
+      color: var(--cor-texto);
+      margin-bottom: 2px;
+    }
+
+    .faq-destino-num {
+      color: var(--cor-verde);
+      font-weight: 800;
+      margin-right: 4px;
+    }
+
+    /* ==========================================================================
+       10. RODAPÉ ESCURO (EXACTO À IMAGEM 8)
+       ========================================================================== */
+    .rodape-escuro {
+      background-color: var(--cor-escuro);
+      color: #FFFFFF;
+      padding: 36px 0 40px;
+    }
+
+    .rodape-titulo {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .rodape-lista-contactos {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+      font-size: 0.94rem;
+      color: var(--cor-texto-claro-suave);
+    }
+
+    .rodape-contacto-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rodape-contacto-item svg {
+      color: var(--cor-verde-claro);
+      flex-shrink: 0;
+    }
+
+    .rodape-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #1D9BF0;
+      flex-shrink: 0;
+    }
+
+    .rodape-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .rodape-contacto-item .selo-verificado {
+      width: 15px;
+      height: 15px;
+      color: #1D9BF0;
+      display: inline-block;
+      vertical-align: -2px;
+      margin-left: 3px;
+      margin-right: 2px;
+    }
+
+    .rodape-contacto-item a {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .rodape-contacto-item a:hover {
+      text-decoration: underline;
+    }
+
+    .rodape-gratidao {
+      font-size: 0.9rem;
+      color: var(--cor-texto-claro-suave);
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--cor-escuro-borda);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .rodape-copy {
+      font-size: 0.82rem;
+      color: #828A86;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       BOTÃO FIXO BRANCO + VERDE NO FUNDO DO ECRÃ (SEMPRE VISÍVEL)
+       ========================================================================== */
+    .barra-fixa-mobile {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 10px 16px 12px;
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--cor-borda);
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .barra-fixa-mobile .btn-verde {
+      display: flex;
+      max-width: var(--largura-max);
+      margin: 0 auto;
+      min-height: 48px;
+    }
+
+    /* ==========================================================================
+       ANIMAÇÕES SUAVES AO FAZER SCROLL
+       ========================================================================== */
+    .revelar {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .revelar.visivel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       CONTADOR DISCRETO + MURAL VAZIO + TOAST DE DOAÇÕES EM TEMPO REAL
+       ========================================================================== */
+    .contador-discreto-doadores {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--cor-texto-suave);
+      margin: -10px 0 18px;
+    }
+
+    .mural-vazio {
+      text-align: center;
+      color: var(--cor-texto-suave);
+      font-size: 0.94rem;
+      padding: 22px 18px;
+    }
+
+    .toast-doacoes-wrap {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 84px; /* Acima da barra fixa DOAR AGORA sem tapar o botão */
+      z-index: 45;
+      pointer-events: none;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    @media (min-width: 640px) {
+      .toast-doacoes-wrap {
+        left: 20px;
+        right: auto;
+        bottom: 88px;
+        width: min(380px, calc(100vw - 40px));
+      }
+    }
+
+    .toast-doacao {
+      pointer-events: auto;
+      width: 100%;
+      background-color: #FFFFFF;
+      border: 1px solid var(--cor-borda);
+      border-left: 4px solid var(--cor-verde);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 14px 34px -8px rgba(17, 20, 18, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast-doacao.visivel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast-doacao.saindo {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .toast-coracao {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--cor-verde-suave);
+      border: 1px solid var(--cor-verde-borda);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .toast-conteudo {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .toast-texto {
+      font-size: 0.88rem;
+      line-height: 1.4;
+      color: var(--cor-texto);
+      word-break: break-word;
+    }
+
+    .toast-valor {
+      color: var(--cor-verde);
+      font-weight: 800;
+    }
+
+    .toast-tempo {
+      color: var(--cor-texto-suave);
+      font-weight: 500;
+    }
+
+    .toast-fechar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: var(--cor-texto-suave);
+      font-size: 1.2rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toast-fechar:hover {
+      background-color: #F0F2F1;
+      color: var(--cor-texto);
+    }
+
+    /* ==========================================================================
+       RODAPÉ: BOTÃO DISCRETO E MODAL DE ADMINISTRAÇÃO
+       ========================================================================== */
+    .rodape-fundo-linha {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-rodape-admin {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #8E9792;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-rodape-admin:hover {
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .modal-admin {
+      width: 100%;
+      max-width: 560px;
+      max-height: calc(100dvh - 28px);
+      overflow-y: auto;
+      background-color: #FFFFFF;
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      animation: modalEntrar 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .admin-corpo {
+      padding: 4px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .admin-bloco {
+      background-color: #F8F9F8;
+      border: 1px solid var(--cor-borda);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .admin-bloco h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--cor-texto);
+      margin-bottom: 10px;
+    }
+
+    .admin-ajuda {
+      font-size: 0.85rem;
+      color: var(--cor-texto-suave);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .admin-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .admin-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .admin-campo {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .admin-campo label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cor-texto-suave);
+    }
+
+    .admin-campo input,
+    .admin-campo textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #CFD6D2;
+      border-radius: 10px;
+      background-color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--cor-texto);
+    }
+
+    .admin-campo textarea {
+      min-height: 64px;
+      resize: vertical;
+    }
+
+    .admin-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--cor-texto);
+      cursor: pointer;
+    }
+
+    .admin-check input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--cor-verde);
+    }
+
+    .admin-topo-sessao {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.83rem;
+      color: var(--cor-texto-suave);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--cor-borda);
+    }
+
+    .admin-erro-texto {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #B42318;
+      margin-top: 6px;
+    }
+
+    .admin-feedback {
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    .admin-feedback.sucesso {
+      color: var(--cor-verde);
+    }
+
+    .admin-feedback.erro {
+      color: #B42318;
+    }
+
+    .admin-lista-doacoes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .admin-doacao-item {
+      background-color: #FFFFFF;
+      border: 1px solid var(--cor-borda);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .admin-doacao-linha {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+
+    .admin-doacao-valor {
+      color: var(--cor-verde);
+      font-weight: 800;
+    }
+
+    .admin-estado {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .admin-estado.confirmado {
+      background-color: var(--cor-verde-suave);
+      color: var(--cor-verde);
+    }
+
+    .admin-estado.pendente {
+      background-color: #FEF3C7;
+      color: #92400E;
+    }
+
+    .admin-doacao-meta {
+      font-size: 0.78rem;
+      color: var(--cor-texto-suave);
+    }
+
+    .admin-doacao-msg {
+      font-size: 0.82rem;
+      color: var(--cor-texto);
+      margin-top: 4px;
+    }
+
+    .admin-doacao-accoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-admin-confirmar,
+    .btn-admin-apagar,
+    .btn-admin-apagar-confirmar,
+    .btn-admin-cancelar {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .btn-admin-confirmar {
+      background-color: var(--cor-verde);
+      color: #FFFFFF;
+    }
+
+    .btn-admin-apagar {
+      background-color: #F3F4F6;
+      color: #4B5563;
+    }
+
+    .btn-admin-apagar-confirmar {
+      background-color: #B42318;
+      color: #FFFFFF;
+    }
+
+    .btn-admin-cancelar {
+      background-color: #E5E7EB;
+      color: var(--cor-texto);
+    }
+
+    .admin-vazio {
+      font-size: 0.86rem;
+      color: var(--cor-texto-suave);
+    }
+
+    .admin-area-trabalho {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .admin-area-trabalho[hidden] {
+      display: none;
+    }
+
+    /* ==========================================================================
+       MODAL DE SUBMISSÃO DE COMPROVATIVO (CARREGAR DOCUMENTO)
+       ========================================================================== */
+    .modal-comprovativo {
+      width: 100%;
+      max-width: 470px;
+      max-height: calc(100dvh - 28px);
+      overflow-y: auto;
+      background-color: #FFFFFF;
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      animation: modalEntrar 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .comp-corpo {
+      padding: 4px 20px 22px;
+    }
+
+    .comp-subtitulo {
+      font-size: 0.9rem;
+      color: var(--cor-texto-suave);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .comp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .comp-form[hidden] {
+      display: none;
+    }
+
+    .comp-input-ficheiro {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .comp-dropzone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      padding: 22px 16px;
+      border: 2px dashed var(--cor-verde-borda);
+      border-radius: 16px;
+      background-color: var(--cor-verde-suave);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .comp-dropzone[hidden] {
+      display: none;
+    }
+
+    .comp-dropzone:hover,
+    .comp-dropzone.arrastar {
+      border-color: var(--cor-verde);
+      background-color: #E2FBE9;
+    }
+
+    .comp-dropzone:focus-within {
+      outline: 3px solid var(--cor-verde-claro);
+      outline-offset: 2px;
+    }
+
+    .comp-dropzone-icone {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      border: 1px solid var(--cor-verde-borda);
+      color: var(--cor-verde);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(22, 128, 60, 0.12);
+    }
+
+    .comp-dropzone-titulo {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--cor-texto);
+    }
+
+    .comp-dropzone-ajuda {
+      font-size: 0.8rem;
+      color: var(--cor-texto-suave);
+      line-height: 1.4;
+    }
+
+    .comp-preview {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--cor-verde-borda);
+      background-color: #F7FBF8;
+    }
+
+    .comp-preview[hidden] {
+      display: none;
+    }
+
+    .comp-preview-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--cor-borda);
+      background-color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .comp-preview-thumb[hidden] {
+      display: none;
+    }
+
+    .comp-preview-pdf {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      background-color: #EEF2FF;
+      border: 1px solid #C7D2FE;
+      color: #3730A3;
+      font-family: var(--fonte-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .comp-preview-pdf[hidden] {
+      display: none;
+    }
+
+    .comp-preview-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .comp-preview-nome {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--cor-texto);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .comp-preview-tamanho {
+      font-size: 0.78rem;
+      color: var(--cor-texto-suave);
+    }
+
+    .comp-preview-accoes {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-comp-trocar {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cor-verde);
+      padding: 4px 8px;
+      border-radius: 8px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--cor-verde-borda);
+    }
+
+    .btn-comp-remover {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #B42318;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+
+    .comp-sucesso-card {
+      text-align: center;
+      padding: 18px 14px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .comp-sucesso-card[hidden] {
+      display: none;
+    }
+
+    .comp-sucesso-icone {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: var(--cor-verde-suave);
+      border: 2px solid var(--cor-verde);
+      color: var(--cor-verde);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .comp-sucesso-card h4 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--cor-texto);
+    }
+
+    .comp-sucesso-card p {
+      font-size: 0.9rem;
+      color: var(--cor-texto-suave);
+      line-height: 1.5;
+      max-width: 38ch;
+    }
+
+    .comp-sucesso-resumo {
+      width: 100%;
+      background-color: #F8F9F8;
+      border: 1px solid var(--cor-borda);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 0.84rem;
+      color: var(--cor-texto);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .comp-sucesso-accoes {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .admin-estado.rejeitado {
+      background-color: #FEE4E2;
+      color: #B42318;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .revelar { opacity: 1; transform: none; transition: none; }
+      .barra-preenchimento { transition: none; }
+      .toast-doacao { transition: none; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       CABEÇALHO SUPERIOR (BARRA BRANCA)
+       ======================================================================== -->
+  <header class="cabecalho">
+    <div class="container cabecalho-inner">
+      <a href="#topo" class="organizador-lockup">
+        <span class="organizador-avatar">
+          <img src="/assets/aistudio/images__1__7a11a4a2.jpg" alt="Chipema Piloto" width="38" height="38" fetchpriority="high" decoding="async" />
+        </span>
+        <span class="organizador-nome-wrap">
+          <span class="organizador-nome">Chipema Piloto</span>
+          <svg class="selo-verificado" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/>
+          </svg>
+        </span>
+      </a>
+
+      <div class="cabecalho-direita">
+        <nav class="nav-desktop" aria-label="Navegação principal">
+          <a href="#como-doar">Doar</a>
+          <a href="#historia">História</a>
+          <a href="#progresso">Meta</a>
+          <a href="#necessidades">O pedido</a>
+          <a href="#mural">Mural</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+
+    <!-- ======================================================================
+         1. HERO ESCURO (EXACTO À IMAGEM DE REFERÊNCIA 1)
+         ====================================================================== -->
+    <section class="hero-escuro">
+      <div class="container">
+        <h1 class="hero-titulo">Ela só quer voltar a caminhar.</h1>
+
+        <!-- ESPAÇO DA VSL / VÍDEO DA MÃEZINHA -->
+        <div class="hero-media-moldura" id="hero-foto-container">
+          <video
+            id="hero-vsl-video"
+            controls
+            playsinline
+            preload="auto"
+            poster="/assets/aistudio/vsl_poster.jpg"
+            aria-label="Vídeo da história da Mãezinha"
+            src="/assets/aistudio/WhatsApp_Video_2026-12-11_at_17.09.03_7e3b668f.mp4"
+          ></video>
+          <div class="hero-video-buffering" id="hero-video-buffering" aria-hidden="true">
+            <span class="hero-video-spinner"></span>
+          </div>
+          <button
+            type="button"
+            class="hero-video-play-overlay"
+            id="hero-video-play-btn"
+            aria-label="Reproduzir vídeo da história da Mãezinha"
+          >
+            <span class="hero-icone-circulo" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="8,5 19,12 8,19" />
+              </svg>
+            </span>
+          </button>
+        </div>
+        <script>
+          (function () {
+            var v = document.getElementById("hero-vsl-video");
+            var btn = document.getElementById("hero-video-play-btn");
+            var buf = document.getElementById("hero-video-buffering");
+            if (!v || !btn) return;
+
+            function mostrarSpinner(ativo) {
+              if (!buf) return;
+              buf.classList.toggle("visivel", Boolean(ativo));
+            }
+
+            // Garante início imediato de buffering caso o navegador ainda não tenha arrancado
+            if (v.readyState === 0 && v.networkState === 0) {
+              try { v.load(); } catch (e) {}
+            }
+
+            btn.addEventListener("pointerenter", function () {
+              if (v.readyState === 0 && v.networkState !== 2) {
+                try { v.load(); } catch (e) {}
+              }
+            }, { once: true, passive: true });
+
+            btn.addEventListener("click", function () {
+              btn.classList.add("oculto");
+              v.muted = false;
+              if (v.readyState < 3) {
+                mostrarSpinner(true);
+              }
+              try {
+                var p = v.play();
+                if (p && typeof p.catch === "function") {
+                  p.catch(function () {
+                    mostrarSpinner(false);
+                    btn.classList.add("oculto");
+                  });
+                }
+              } catch (e) {
+                mostrarSpinner(false);
+              }
+            });
+
+            v.addEventListener("play", function () {
+              btn.classList.add("oculto");
+              if (v.readyState < 3) mostrarSpinner(true);
+            });
+            v.addEventListener("canplay", function () { mostrarSpinner(false); });
+            v.addEventListener("playing", function () {
+              btn.classList.add("oculto");
+              mostrarSpinner(false);
+            });
+            v.addEventListener("waiting", function () {
+              if (!v.paused && v.readyState < 3) mostrarSpinner(true);
+            });
+            v.addEventListener("pause", function () { mostrarSpinner(false); });
+            v.addEventListener("error", function () { mostrarSpinner(false); });
+            v.addEventListener("ended", function () {
+              mostrarSpinner(false);
+              btn.classList.remove("oculto");
+            });
+          })();
+        </script>
+
+        <p class="hero-texto-abaixo">
+          Há cerca de 11 anos, depois do parto no Hospital dos Cajueiros em Luanda, a Mãezinha perdeu a força nas pernas. Hoje precisa de uma cadeira de rodas e fisioterapia.
+        </p>
+
+        <div class="hero-cta-wrap">
+          <a href="#como-doar" class="btn-verde">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+            <span>DOAR AGORA</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. COMO DOAR (VALORES RÁPIDOS + DADOS BANCÁRIOS + WHATSAPP - IMAGEM 2)
+         ====================================================================== -->
+    <section class="seccao" id="como-doar">
+      <div class="container">
+        <div class="cartao-doacao revelar">
+          <div class="doacao-topo">
+            <h2>Escolha o valor da<br />sua contribuição:</h2>
+            <span class="doacao-valor-topo tabular" id="valor-topo-display">Escolha o valor</span>
+          </div>
+
+          <div class="grade-valores" role="group" aria-label="Valores rápidos de doação">
+            <button type="button" class="btn-valor" data-valor="2000">2.000 Kz</button>
+
+            <button type="button" class="btn-valor" data-valor="5000">5.000 Kz</button>
+
+            <button type="button" class="btn-valor" data-valor="10000">
+              <span class="tag-flutuante tag-verde">Mais escolhido</span>
+              10.000 Kz
+            </button>
+
+            <button type="button" class="btn-valor" data-valor="15000">15.000 Kz</button>
+
+            <button type="button" class="btn-valor" data-valor="25000">25.000 Kz</button>
+
+            <button type="button" class="btn-valor" data-valor="35000">
+              <span class="tag-flutuante tag-escura"><span class="estrela-verde" aria-hidden="true">★</span> Importante</span>
+              35.000 Kz
+            </button>
+
+            <button type="button" class="btn-valor" data-valor="50000">50.000 Kz</button>
+
+            <button type="button" class="btn-valor" data-valor="75000">75.000 Kz</button>
+          </div>
+
+          <button type="button" class="btn-outro-valor" id="btn-outro-valor">
+            <span>Quer contribuir com outro valor?</span>
+            <strong>Digite aqui.</strong>
+          </button>
+
+          <div class="campo-outro-valor" id="campo-outro-valor">
+            <div class="input-kz-wrap">
+              <input type="number" id="input-outro-valor" min="100" step="100" placeholder="Escreva o valor em Kwanzas (ex: 3500)" inputmode="numeric" />
+              <span style="font-weight: 700; color: var(--cor-texto-suave);">Kz</span>
+            </div>
+          </div>
+
+          <div class="resumo-linha">
+            <span>Valor seleccionado:</span>
+            <strong class="tabular" id="valor-seleccionado-display">Por escolher</strong>
+          </div>
+
+          <p class="aviso-seleccao-valor" id="aviso-seleccao-valor" role="status" hidden>
+            Escolha ou digite primeiro o valor da sua contribuição acima para ver a referência de pagamento.
+          </p>
+
+          <div class="accoes-doacao">
+            <button type="button" class="btn-verde" id="btn-mostrar-dados">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <span>DOAR AGORA</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" class="btn-escuro" id="btn-enviar-comprovativo" data-abrir-comprovativo>
+              Já fez o depósito? Submeter comprovativo
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. A HISTÓRIA + CARTÃO ESCURO DE DESTAQUE (EXACTO À IMAGEM 4)
+         ====================================================================== -->
+    <section class="seccao" id="historia">
+      <div class="container">
+        <p class="kicker-verde">A História da Mãezinha</p>
+        <h2 class="titulo-grande">Onze anos de espera, força e amor de mãe</h2>
+
+        <button type="button" class="btn-ler-historia" id="btn-ler-historia" aria-expanded="false" aria-controls="historia-texto">
+          <span>Ler a história completa</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <div class="historia-texto recolhida" id="historia-texto">
+          <p>
+            Há cerca de 11 anos, a Mãezinha deu à luz o seu primeiro filho no Hospital dos Cajueiros, em Luanda. Depois do parto, já em casa, as pernas ficaram fracas ao ponto de ela não conseguir mais ficar de pé.
+          </p>
+
+          <div class="historia-extra">
+            <p>
+              Desde então, a sua vida mudou por completo: perdeu a sua independência e hoje depende do filho, ainda criança, para as tarefas mais básicas do dia-a-dia, como trazer-lhe água e ajudá-la na higiene.
+            </p>
+
+            <blockquote class="citacao-meio">
+              “Uma mãe deveria poder cuidar do seu filho — e não depender dos braços de uma criança para as tarefas básicas dentro de casa.”
+            </blockquote>
+
+            <p style="margin-top: 14px;">
+              O pai não trabalha, por isso a família vive com muitas dificuldades. Por ter passado tanto tempo sentada, as pernas chegaram a inflamar. Esta campanha existe para dar o primeiro passo concreto nessa mudança.
+            </p>
+          </div>
+        </div>
+
+        <!-- Cartão escuro de destaque no meio da página (como na imagem 4) -->
+        <div class="cartao-destaque-escuro revelar">
+          <h3>O tempo faz diferença na recuperação da Mãezinha.</h3>
+          <p>
+            Com uma cadeira de rodas e consultas de fisioterapia em Luanda, a Mãezinha pode recuperar dignidade, aliviar a inflamação nas pernas e tirar este peso dos ombros do filho.
+          </p>
+          <a href="#como-doar" class="btn-verde">DOAR AGORA</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. BARRA DE PROGRESSO DA META (EXACTO ÀS IMAGENS 3 E 4)
+         ====================================================================== -->
+    <section class="seccao" id="progresso">
+      <div class="container">
+        <div class="meta-cabecalho-central revelar">
+          <div class="chip-doadores">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span class="tabular" id="chip-numero-doadores">33 pessoas já doaram</span>
+          </div>
+          <h2 class="meta-titulo-central tabular" id="titulo-meta-central">A Meta: 800.000 Kz</h2>
+          <p class="meta-sub-central">
+            Já arrecadámos <strong class="tabular" id="sub-arrecadado-central">472 000 Kz</strong> graças a corações solidários
+          </p>
+        </div>
+
+        <div class="cartao-progresso revelar">
+          <p class="progresso-kicker">Já alcançado</p>
+          <div class="progresso-percentagem-gigante tabular" id="progresso-percentagem">59%</div>
+          <p class="progresso-frase-meta">da meta para a cadeira de rodas e fisioterapia da Mãezinha</p>
+
+          <p class="progresso-rotulo-pequeno">Arrecadados até agora</p>
+          <p class="progresso-valor-destaque tabular" id="progresso-arrecadado">472 000 Kz</p>
+          <p class="contador-discreto-doadores tabular" id="contador-discreto-doadores">33 pessoas já doaram</p>
+
+          <div class="barra-trilho" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="59" id="barra-acessivel">
+            <div class="barra-preenchimento" id="barra-preenchimento"></div>
+            <span class="barra-texto-interno tabular" id="barra-texto-interno">59%</span>
+          </div>
+
+          <div class="barra-legenda">
+            <span class="barra-legenda-esquerda tabular" id="legenda-doadores">33 pessoas já doaram</span>
+            <span class="tabular" id="legenda-meta">Meta: 800.000 Kz</span>
+          </div>
+
+          <div class="cartoes-metricas-empilhados">
+            <div class="metrica-bloco destaque-verde">
+              <div class="metrica-bloco-label">Arrecadados</div>
+              <div class="metrica-bloco-valor tabular" id="card-arrecadado">472 000 Kz</div>
+              <div class="metrica-bloco-sub tabular" id="card-arrecadado-sub">Já alcançado 59% da meta</div>
+            </div>
+
+            <div class="metrica-bloco">
+              <div class="metrica-bloco-label">Falta apenas</div>
+              <div class="metrica-bloco-valor tabular" id="card-faltam">328 000 Kz</div>
+              <div class="metrica-bloco-sub">Para completar os 100% da 1.ª fase</div>
+            </div>
+
+            <div class="metrica-bloco">
+              <div class="metrica-bloco-label">Meta total</div>
+              <div class="metrica-bloco-valor tabular" id="card-meta">800 000 Kz</div>
+              <div class="metrica-bloco-sub">Cadeira de rodas e consultas de fisioterapia</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="seccao-cta-wrap revelar">
+          <a href="#como-doar" class="btn-verde">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+            <span>DOAR AGORA</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. O QUE ELA PRECISA AGORA (2 CARTÕES COM ÍCONES)
+         ====================================================================== -->
+    <section class="seccao" id="necessidades">
+      <div class="container">
+        <p class="kicker-verde">O pedido — Primeira fase</p>
+        <h2 class="titulo-grande">O que ela precisa agora</h2>
+
+        <div class="grade-necessidades">
+          <article class="cartao-branco cartao-necessidade revelar">
+            <div class="necessidade-topo">
+              <div class="icone-verde-box" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="10" cy="17" r="4" />
+                  <path d="M10 13V7a2 2 0 0 1 2-2h1" />
+                  <circle cx="12" cy="4" r="1" />
+                  <path d="M10 11h6l2 6h2" />
+                </svg>
+              </div>
+              <h3>1. Uma cadeira de rodas</h3>
+            </div>
+            <p>
+              Permite que a Mãezinha se desloque em segurança dentro e fora de casa, sem passar o dia inteiro imóvel na mesma posição.
+            </p>
+            <ul class="lista-pontos">
+              <li>Mais mobilidade e autonomia no dia-a-dia</li>
+              <li>Alívio da inflamação causada pelo tempo sentada</li>
+              <li>Menos peso físico sobre o filho ainda criança</li>
+            </ul>
+          </article>
+
+          <article class="cartao-branco cartao-necessidade revelar">
+            <div class="necessidade-topo">
+              <div class="icone-verde-box" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21c4.97 0 9-4.03 9-9s-4.03-9-9-9-9 4.03-9 9 4.03 9 9 9Z" />
+                  <path d="M9 12h6" />
+                  <path d="M12 9v6" />
+                </svg>
+              </div>
+              <h3>2. Consultas de fisioterapia</h3>
+            </div>
+            <p>
+              Garante avaliação médica especializada e sessões regulares para tratar as pernas, aliviar dores e trabalhar a recuperação.
+            </p>
+            <ul class="lista-pontos">
+              <li>Acompanhamento clínico para tratar a inflamação</li>
+              <li>Estímulo muscular para recuperar força</li>
+              <li>Mais qualidade de vida e dignidade</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="seccao-cta-wrap revelar">
+          <a href="#como-doar" class="btn-verde">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+            <span>DOAR AGORA</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. PROVA SOCIAL / MURAL DE SOLIDARIEDADE (EXACTO ÀS IMAGENS 5, 6 E 7)
+         ====================================================================== -->
+    <section class="seccao" id="mural">
+      <div class="container">
+        <div class="mural-cabecalho revelar">
+          <div class="mural-chip">Mural de solidariedade</div>
+          <h2 class="mural-titulo">Mensagens de Quem Já Ajudou</h2>
+        </div>
+
+        <div class="lista-doacoes" id="lista-doacoes">
+          <!-- Preenchido pelo JavaScript através de CONFIGURACAO.ultimasDoacoes -->
+        </div>
+
+        <!-- Cartão escuro com DOAR AGORA e REGISTAR COMPROVATIVO em cores distintas -->
+        <div class="cartao-destaque-escuro revelar">
+          <div class="cartao-destaque-accoes">
+            <a href="#como-doar" class="btn-verde">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              </svg>
+              <span>DOAR AGORA</span>
+            </a>
+
+            <button type="button" class="btn-branco" id="btn-registar-comprovativo" data-abrir-comprovativo>
+              REGISTAR COMPROVATIVO
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. FAQ CURTO (INCLUI PARA ONDE VAI O DINHEIRO NO FORMATO DE DÚVIDAS)
+         ====================================================================== -->
+    <section class="seccao" id="duvidas">
+      <div class="container">
+        <p class="kicker-verde">Perguntas frequentes</p>
+        <h2 class="titulo-grande">Dúvidas rápidas</h2>
+
+        <div class="lista-faq">
+          <div class="faq-item">
+            <button type="button" class="faq-pergunta" aria-expanded="false">
+              <span>Para onde vai o dinheiro?</span>
+              <span class="faq-icone" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-resposta">
+              <div class="faq-destino-lista">
+                <div class="faq-destino-item">
+                  <strong><span class="faq-destino-num">01.</span>Cadeira de rodas</strong>
+                  <span>Aquisição de uma cadeira de rodas resistente e adequada para uso diário em Luanda.</span>
+                </div>
+                <div class="faq-destino-item">
+                  <strong><span class="faq-destino-num">02.</span>Fisioterapia</strong>
+                  <span>Consultas iniciais e sessões de reabilitação para tratar a inflamação nas pernas.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-pergunta" aria-expanded="false">
+              <span>Como sei que é real?</span>
+              <span class="faq-icone" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-resposta">
+              A campanha apoia directamente a Mãezinha e o seu filho em Luanda. Pode falar pelo WhatsApp com o responsável da campanha antes de contribuir e acompanhar todas as fotos e comprovativos da compra da cadeira de rodas e das consultas.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-pergunta" aria-expanded="false">
+              <span>Posso doar qualquer valor?</span>
+              <span class="faq-icone" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-resposta">
+              Sim. Pode escolher qualquer um dos valores sugeridos ou escrever outro montante em Kwanzas dentro das suas possibilidades. Toda a ajuda conta.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-pergunta" aria-expanded="false">
+              <span>Como envio o comprovativo?</span>
+              <span class="faq-icone" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-resposta">
+              Após efectuar o pagamento por referência, toque em «Já fez o depósito? Submeter comprovativo» ou «Registar Comprovativo» para carregar o ficheiro do documento (PDF ou foto) directamente aqui na página.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       8. RODAPÉ ESCURO (EXACTO À IMAGEM 8)
+       ======================================================================== -->
+  <footer class="rodape-escuro">
+    <div class="container">
+      <h3 class="rodape-titulo">Contactos directos</h3>
+      <div class="rodape-lista-contactos">
+        <div class="rodape-contacto-item">
+          <span class="rodape-avatar">
+            <img src="/assets/aistudio/images__1__7a11a4a2.jpg" alt="Chipema Piloto" width="44" height="44" loading="lazy" decoding="async" />
+          </span>
+          <span>
+            <strong id="rodape-nome">Chipema Piloto</strong><svg class="selo-verificado" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>
+          </span>
+        </div>
+        <div class="rodape-contacto-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span id="rodape-cidade">Luanda, Angola</span>
+        </div>
+      </div>
+
+      <p class="rodape-gratidao">
+        Em nome da Mãezinha e do seu filho, o nosso profundo obrigado a cada pessoa que doou, partilhou ou rezou por esta causa.
+      </p>
+
+      <div class="rodape-fundo-linha">
+        <p class="rodape-copy">© 2026 Campanha Solidária pela Mãezinha · Luanda, Angola.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÃO FIXO NO FUNDO DO TELEMÓVEL (BARRA BRANCA + BOTÃO VERDE) -->
+  <div class="barra-fixa-mobile" id="barra-fixa-mobile">
+    <a href="#como-doar" class="btn-verde">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+      </svg>
+      <span>DOAR AGORA</span>
+    </a>
+  </div>
+
+  <!-- NOTIFICAÇÕES DE DOAÇÕES EM TEMPO REAL (TOASTS) -->
+  <div class="toast-doacoes-wrap" id="toast-doacoes-wrap" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- MODAL: PAGAMENTO POR REFERÊNCIA MULTICAIXA (PARCEIRO PAYPAY) -->
+  <div class="modal-backdrop" id="modal-pagamento" role="dialog" aria-modal="true" aria-labelledby="modal-pagamento-titulo" aria-hidden="true">
+    <div class="modal-pagamento">
+      <div class="modal-topo">
+        <h3 class="modal-titulo" id="modal-pagamento-titulo">Pagamento por Referência Multicaixa</h3>
+        <button type="button" class="modal-fechar" id="modal-fechar-btn" aria-label="Fechar janela de pagamento">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-banner-paypay">
+        <svg class="modal-paypay-svg" viewBox="0 0 218 48" role="img" aria-label="PayPay Africa">
+          <g transform="translate(27 24) rotate(-25)">
+            <rect x="-13" y="-15" width="26" height="30" rx="5" fill="#77F4C6" />
+            <rect x="-13" y="8" width="11" height="7" rx="3" fill="#46CFA3" />
+            <rect x="4" y="-3" width="11" height="7" rx="3.5" fill="#4E4BFF" />
+          </g>
+          <text x="54" y="33" fill="#FFFFFF" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="31" font-weight="800" letter-spacing="-0.8">pay’pay</text>
+          <text x="152" y="43" fill="#FFFFFF" opacity="0.92" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="700" letter-spacing="0.2">Africa</text>
+        </svg>
+      </div>
+
+      <div class="modal-corpo">
+        <div class="modal-caixa-creme">
+          <div class="modal-lista-dados">
+            <div class="modal-item-dado">
+              <div class="modal-dado-info">
+                <div class="modal-dado-etiqueta">Entidade</div>
+                <div class="modal-dado-valor tabular" id="modal-entidade">10116</div>
+              </div>
+              <button type="button" class="btn-copiar-modal" data-copiar="modal-entidade">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span class="copiar-label">Copiar</span>
+              </button>
+            </div>
+
+            <div class="modal-item-dado">
+              <div class="modal-dado-info">
+                <div class="modal-dado-etiqueta">Referência</div>
+                <div class="modal-dado-valor tabular" id="modal-referencia">95 52352 98</div>
+              </div>
+              <button type="button" class="btn-copiar-modal" data-copiar="modal-referencia">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span class="copiar-label">Copiar</span>
+              </button>
+            </div>
+
+            <div class="modal-item-dado">
+              <div class="modal-dado-info">
+                <div class="modal-dado-etiqueta">Valor</div>
+                <div class="modal-dado-valor tabular" id="modal-valor">10 000 Kz</div>
+              </div>
+              <button type="button" class="btn-copiar-modal" data-copiar="modal-valor">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span class="copiar-label">Copiar</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="modal-instrucoes">
+            <div class="modal-instrucao-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+              <div>
+                <strong>No Multicaixa Express:</strong> Abrir a app → <em>Pagamentos por referência</em> → copie e cole a entidade e a referência.
+              </div>
+            </div>
+
+            <div class="modal-instrucao-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <line x1="7" y1="8" x2="17" y2="8"></line>
+                <line x1="7" y1="12" x2="10" y2="12"></line>
+                <line x1="14" y1="12" x2="17" y2="12"></line>
+                <line x1="7" y1="16" x2="10" y2="16"></line>
+                <line x1="14" y1="16" x2="17" y2="16"></line>
+              </svg>
+              <div>
+                <strong>No Caixa Electrónico ATM:</strong> Dirija-se a um caixa electrónico e faça o mesmo processo (<em>Pagamentos → Pagamento por Referência</em>).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-garantia">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <span>Destinado 100% à cadeira de rodas e fisioterapia da Mãezinha.</span>
+        </div>
+
+        <button type="button" class="btn-comprovativo-modal" id="btn-enviar-comprovativo-modal" data-abrir-comprovativo>
+          <span class="btn-comprovativo-modal-texto">Já fez o depósito /<br />Submeter Comprovativo</span>
+          <span class="btn-comprovativo-modal-seta" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SUBMETER COMPROVATIVO (CARREGAMENTO DE DOCUMENTO) -->
+  <div class="modal-backdrop" id="modal-comprovativo" role="dialog" aria-modal="true" aria-labelledby="modal-comprovativo-titulo" aria-hidden="true">
+    <div class="modal-comprovativo">
+      <div class="modal-topo">
+        <h3 class="modal-titulo" id="modal-comprovativo-titulo">Submeter Comprovativo</h3>
+        <button type="button" class="modal-fechar" id="comp-fechar-btn" aria-label="Fechar janela de comprovativo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="comp-corpo">
+        <p class="comp-subtitulo" id="comp-subtitulo">
+          Carregue a foto ou PDF do seu comprovativo Multicaixa para que o responsável confirme a sua contribuição.
+        </p>
+
+        <form class="comp-form" id="comp-form" novalidate>
+          <input
+            type="file"
+            id="comp-ficheiro"
+            class="comp-input-ficheiro"
+            accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"
+          />
+
+          <label for="comp-ficheiro" class="comp-dropzone" id="comp-dropzone">
+            <span class="comp-dropzone-icone" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </span>
+            <span class="comp-dropzone-titulo">Carregar documento do comprovativo *</span>
+            <span class="comp-dropzone-ajuda">Toque para escolher ou arraste o ficheiro aqui<br />PDF, JPG, PNG ou WebP (máx. 5 MB)</span>
+          </label>
+
+          <div class="comp-preview" id="comp-ficheiro-preview" hidden>
+            <img class="comp-preview-thumb" id="comp-preview-img" alt="Pré-visualização do comprovativo" hidden />
+            <div class="comp-preview-pdf" id="comp-preview-pdf" hidden>PDF</div>
+            <div class="comp-preview-info">
+              <div class="comp-preview-nome" id="comp-preview-nome"></div>
+              <div class="comp-preview-tamanho" id="comp-preview-tamanho"></div>
+            </div>
+            <div class="comp-preview-accoes">
+              <button type="button" class="btn-comp-trocar" id="comp-btn-trocar">Trocar</button>
+              <button type="button" class="btn-comp-remover" id="comp-btn-remover">Remover</button>
+            </div>
+          </div>
+
+          <div class="admin-grid-2">
+            <div class="admin-campo">
+              <label for="comp-valor">Valor contribuído (Kz) *</label>
+              <input type="number" id="comp-valor" min="100" max="100000000" step="100" placeholder="Ex: 10000" inputmode="numeric" required />
+            </div>
+            <div class="admin-campo">
+              <label for="comp-nome">Seu nome (opcional)</label>
+              <input type="text" id="comp-nome" maxlength="80" placeholder="Vazio = Anónimo" />
+            </div>
+          </div>
+
+          <div class="admin-campo">
+            <label for="comp-referencia">Referência / N.º da operação (opcional)</label>
+            <input type="text" id="comp-referencia" maxlength="32" placeholder="Ex: 95 52352 98" />
+          </div>
+
+          <div class="admin-campo">
+            <label for="comp-mensagem">Mensagem de apoio (opcional)</label>
+            <textarea id="comp-mensagem" maxlength="280" placeholder="Deixe uma palavra de força para a Mãezinha"></textarea>
+          </div>
+
+          <p class="admin-erro-texto" id="comp-erro" role="alert" hidden></p>
+
+          <button type="submit" class="btn-verde" id="comp-btn-enviar">
+            Enviar comprovativo
+          </button>
+        </form>
+
+        <div class="comp-sucesso-card" id="comp-sucesso-card" hidden>
+          <div class="comp-sucesso-icone" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h4>Comprovativo enviado!</h4>
+          <p>
+            Obrigado pela sua solidariedade. O responsável da campanha irá validar o documento e confirmar a sua contribuição na meta da Mãezinha.
+          </p>
+          <div class="comp-sucesso-resumo" id="comp-sucesso-resumo"></div>
+          <div class="comp-sucesso-accoes">
+            <button type="button" class="btn-verde" id="comp-sucesso-fechar">Concluir</button>
+            <button type="button" class="btn-secundario" id="comp-sucesso-outro">Carregar outro comprovativo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PAINEL SIMPLES DE ADMINISTRAÇÃO (PROTEGIDO POR PALAVRA-PASSE + GOOGLE AUTH) -->
+  <div class="modal-backdrop" id="modal-admin" role="dialog" aria-modal="true" aria-labelledby="modal-admin-titulo" aria-hidden="true">
+    <div class="modal-admin">
+      <div class="modal-topo">
+        <h3 class="modal-titulo" id="modal-admin-titulo">Painel de Administração</h3>
+        <button type="button" class="modal-fechar" id="admin-fechar-btn" aria-label="Fechar painel de administração">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="admin-corpo">
+        <!-- Passo 1: Palavra-passe local -->
+        <div class="admin-bloco" id="admin-passo-senha">
+          <h4>Acesso restrito ao responsável</h4>
+          <p class="admin-ajuda">
+            Introduza a palavra-passe do painel (definida em <code>CONFIGURACAO.adminSenha</code>) para gerir e confirmar doações reais.
+          </p>
+          <form class="admin-form" id="admin-form-senha">
+            <div class="admin-campo">
+              <label for="admin-input-senha">Palavra-passe</label>
+              <input type="password" id="admin-input-senha" autocomplete="current-password" placeholder="Introduza a palavra-passe" required />
+            </div>
+            <button type="submit" class="btn-verde">Desbloquear painel</button>
+          </form>
+          <p class="admin-erro-texto" id="admin-erro-senha" role="alert"></p>
+        </div>
+
+        <!-- Passo 2: Autenticação Google verificada pelo Firestore -->
+        <div class="admin-bloco" id="admin-passo-google" hidden>
+          <h4>Confirmar identidade no Firebase</h4>
+          <p class="admin-ajuda">
+            Para proteger a base de dados contra alterações externas, entre com a sua conta Google de administrador autorizada nas regras do Firestore.
+          </p>
+          <button type="button" class="btn-escuro" id="admin-btn-google">Entrar com Google</button>
+          <p class="admin-erro-texto" id="admin-aviso-conta" role="alert" hidden></p>
+        </div>
+
+        <!-- Área de trabalho após autenticação -->
+        <div id="admin-area-trabalho" class="admin-area-trabalho" hidden>
+          <div class="admin-topo-sessao">
+            <span>Sessão activa: <strong id="admin-conta-email"></strong></span>
+            <button type="button" class="btn-secundario" id="admin-btn-sair" style="min-height: 34px; padding: 6px 12px; font-size: 0.8rem;">Terminar sessão</button>
+          </div>
+
+          <div class="admin-feedback" id="admin-feedback" aria-live="polite"></div>
+
+          <div class="admin-bloco">
+            <h4>Registar nova doação manual</h4>
+            <form class="admin-form" id="admin-form-doacao">
+              <div class="admin-grid-2">
+                <div class="admin-campo">
+                  <label for="admin-doacao-nome">Nome do doador (opcional)</label>
+                  <input type="text" id="admin-doacao-nome" maxlength="80" placeholder="Ex: Maria Sebastião (vazio = Anónimo)" />
+                </div>
+                <div class="admin-campo">
+                  <label for="admin-doacao-valor">Valor em Kz *</label>
+                  <input type="number" id="admin-doacao-valor" min="100" max="100000000" step="100" placeholder="Ex: 10000" required />
+                </div>
+              </div>
+
+              <div class="admin-grid-2">
+                <div class="admin-campo">
+                  <label for="admin-doacao-ref">Referência (opcional)</label>
+                  <input type="text" id="admin-doacao-ref" maxlength="32" placeholder="Ex: MCX-204" />
+                </div>
+                <div class="admin-campo" style="justify-content: flex-end;">
+                  <label class="admin-check">
+                    <input type="checkbox" id="admin-doacao-confirmada" checked />
+                    <span>Já confirmada (notificar agora)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="admin-campo">
+                <label for="admin-doacao-msg">Mensagem / nota (opcional)</label>
+                <textarea id="admin-doacao-msg" maxlength="280" placeholder="Nota ou mensagem de apoio (registo interno no painel)"></textarea>
+              </div>
+
+              <button type="submit" class="btn-verde">Guardar doação</button>
+            </form>
+          </div>
+
+          <div class="admin-bloco">
+            <h4>Comprovativos submetidos no site</h4>
+            <p class="admin-ajuda">
+              Documentos carregados pelos doadores no formulário do site. Verifique e confirme para publicar na campanha.
+            </p>
+            <div class="admin-lista-doacoes" id="admin-lista-comprovativos"></div>
+          </div>
+
+          <div class="admin-bloco">
+            <h4>Doações na base de dados</h4>
+            <p class="admin-ajuda">
+              Ao confirmar uma doação pendente, todos os visitantes no site recebem a notificação em tempo real e a meta sobe automaticamente.
+            </p>
+            <div id="admin-importar-mural-box" hidden>
+              <p class="admin-ajuda">
+                A base de dados ainda não tem doações registadas. Pode publicar agora as 4 doações reais do Mural de Solidariedade para que apareçam nas notificações em tempo real (sem alterar o total actual de 472.000 Kz):
+              </p>
+              <button type="button" class="btn-escuro" id="admin-btn-importar-mural">
+                Publicar as 4 doações reais iniciais nas notificações
+              </button>
+            </div>
+            <div class="admin-lista-doacoes" id="admin-lista-doacoes"></div>
+          </div>
+
+          <div class="admin-bloco">
+            <h4>Saldo base e meta (opcional)</h4>
+            <p class="admin-ajuda">
+              Os novos registos confirmados somam-se ao saldo base inicial. Pode ajustar o saldo base ou zerá-lo caso todas as doações já estejam na lista acima.
+            </p>
+            <form class="admin-form" id="admin-form-base">
+              <div class="admin-grid-2">
+                <div class="admin-campo">
+                  <label for="admin-base-meta">Meta total (Kz)</label>
+                  <input type="number" id="admin-base-meta" min="1000" step="1000" required />
+                </div>
+                <div class="admin-campo">
+                  <label for="admin-base-arrecadado">Saldo base anterior (Kz)</label>
+                  <input type="number" id="admin-base-arrecadado" min="0" step="100" required />
+                </div>
+              </div>
+              <div class="admin-campo">
+                <label for="admin-base-doadores">N.º de doadores base anterior</label>
+                <input type="number" id="admin-base-doadores" min="0" step="1" required />
+              </div>
+              <div class="admin-grid-2">
+                <button type="submit" class="btn-escuro" style="min-height: 44px;">Actualizar base</button>
+                <button type="button" class="btn-secundario" id="admin-btn-zerar-base" style="min-height: 44px;">Zerar saldo base (0 Kz)</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT E CONFIGURAÇÃO FÁCIL DE EDITAR
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       SECÇÃO DE CONFIGURAÇÃO — EDITE AQUI TODOS OS DADOS DA CAMPANHA
+       ======================================================================== */
+    const CONFIGURACAO = {
+      // 1. VALORES BASE DA META E PROGRESSO (em Kwanzas - apenas números inteiros)
+      // As doações confirmadas no Firebase Firestore somam-se automaticamente a estes valores.
+      META_KZ: 800000,
+      ARRECADADO_KZ: 472000,
+      NUMERO_DOADORES: 33,
+
+      // Palavra-passe de desbloqueio do Painel de Administração (altere para a sua senha pessoal)
+      adminSenha: "chipema2026",
+
+      // 2. FOTO DA MÃEZINHA
+      // Coloque aqui o caminho ou URL da foto real (ex: "foto-maezinha.jpg").
+      fotoHeroUrl: "",
+      fotoHeroAlt: "Fotografia da Mãezinha em Luanda",
+
+      // 3. PAGAMENTO POR REFERÊNCIA MULTICAIXA (EDITAR COM OS DADOS REAIS)
+      entidadeMulticaixa: "10116",
+      referenciaMulticaixa: "95 52352 98",
+      parceiroPagamento: "Parceiro PayPay",
+
+      // 4. CONTACTO DO RESPONSÁVEL (WHATSAPP COM INDICATIVO 244, SEM "+")
+      whatsappNumero: "244923000000",
+      responsavelNome: "Chipema Piloto",
+      responsavelCidade: "Luanda, Angola",
+
+      // 5. ÚLTIMAS DOAÇÕES (MURAL DE SOLIDARIEDADE — FIXO E FÁCIL DE EDITAR)
+      ultimasDoacoes: [
+        {
+          nome: "Anónimo",
+          valorKz: 20000,
+          mensagem: "Que esta pequena contribuição ajude a Mãezinha a ter a sua cadeira de rodas muito em breve.",
+          ref: "REF-01"
+        },
+        {
+          nome: "Maria Sebastião",
+          valorKz: 5000,
+          mensagem: "Força, Mãezinha! Estamos convosco em oração e solidariedade aqui em Luanda.",
+          ref: "REF-02",
+          fotoUrl: "/assets/aistudio/913180462_122133446307433882_456929537443435895_n_36137744.jpg"
+        },
+        {
+          nome: "José Manuel",
+          valorKz: 10000,
+          mensagem: "Partilhei também com os colegas para conseguirmos alcançar a meta mais rápido.",
+          ref: "REF-03",
+          fotoUrl: "/assets/aistudio/928146449_4692926560979617_266968485935674977_n_c7c9d24e.jpg",
+          focoTopo: true
+        },
+        {
+          nome: "Carla Domingos",
+          valorKz: 15000,
+          mensagem: "Para ajudar nas consultas de fisioterapia. Deus abençoe a senhora e o seu filho.",
+          ref: "REF-04",
+          fotoUrl: "/assets/aistudio/886726714_122218127738450446_6083958058288654350_n_956c4551.jpg",
+          focoTopo: true
+        }
+      ]
+    };
+
+    // Expõe a configuração para o módulo em tempo real (src/donationsLive.ts)
+    window.CAMPANHA_CONFIG = CONFIGURACAO;
+
+    /* ========================================================================
+       FUNÇÕES DE FORMATAÇÃO E ACTUALIZAÇÃO DA PÁGINA
+       ======================================================================== */
+    function formatarKzEspaco(valor) {
+      const numero = Math.round(Number(valor) || 0);
+      return numero.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " Kz";
+    }
+
+    function formatarKzPonto(valor) {
+      const numero = Math.round(Number(valor) || 0);
+      return numero.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " Kz";
+    }
+
+    function obterIniciais(nome) {
+      if (!nome || nome.toLowerCase().includes("anónimo")) return "A";
+      const partes = nome.trim().split(/\s+/);
+      if (partes.length === 1) return partes[0].charAt(0).toUpperCase();
+      return (partes[0].charAt(0) + partes[partes.length - 1].charAt(0)).toUpperCase();
+    }
+
+    function aplicarConfiguracao() {
+      const videoHero = document.getElementById("hero-vsl-video");
+      const btnPlayHero = document.getElementById("hero-video-play-btn");
+
+      // Foto Hero opcional
+      if (CONFIGURACAO.fotoHeroUrl && CONFIGURACAO.fotoHeroUrl.trim() !== "") {
+        const moldura = document.getElementById("hero-foto-container");
+        const img = document.createElement("img");
+        img.src = CONFIGURACAO.fotoHeroUrl.trim();
+        img.alt = CONFIGURACAO.fotoHeroAlt || "Fotografia da Mãezinha";
+        img.onload = function () {
+          if (videoHero) videoHero.style.display = "none";
+          if (btnPlayHero) btnPlayHero.classList.add("oculto");
+        };
+        img.onerror = function () {
+          img.remove();
+        };
+        moldura.appendChild(img);
+      }
+
+      // Meta e Barra de Progresso
+      const meta = Math.max(1, Number(CONFIGURACAO.META_KZ) || 1);
+      const arrecadado = Math.max(0, Number(CONFIGURACAO.ARRECADADO_KZ) || 0);
+      const percentagemExacta = Math.min(100, (arrecadado / meta) * 100);
+      const percentagemArred = Number(((arrecadado / meta) * 100).toFixed(1));
+      const percentagemTexto = (Number.isInteger(percentagemArred) ? String(percentagemArred) : percentagemArred.toFixed(1).replace(".", ",")) + "%";
+      const faltam = Math.max(0, meta - arrecadado);
+      const textoDoadores = CONFIGURACAO.NUMERO_DOADORES + (CONFIGURACAO.NUMERO_DOADORES === 1 ? " pessoa já doou" : " pessoas já doaram");
+
+      document.getElementById("chip-numero-doadores").textContent = textoDoadores;
+      document.getElementById("titulo-meta-central").textContent = "A Meta: " + formatarKzPonto(meta);
+      document.getElementById("sub-arrecadado-central").textContent = formatarKzEspaco(arrecadado);
+
+      document.getElementById("progresso-percentagem").textContent = percentagemTexto;
+      document.getElementById("progresso-arrecadado").textContent = formatarKzEspaco(arrecadado);
+      document.getElementById("legenda-doadores").textContent = textoDoadores;
+      document.getElementById("legenda-meta").textContent = "Meta: " + formatarKzPonto(meta);
+
+      document.getElementById("card-arrecadado").textContent = formatarKzEspaco(arrecadado);
+      document.getElementById("card-arrecadado-sub").textContent = "Já alcançado " + percentagemTexto + " da meta";
+      document.getElementById("card-faltam").textContent = formatarKzEspaco(faltam);
+      document.getElementById("card-meta").textContent = formatarKzEspaco(meta);
+
+      const barraAcessivel = document.getElementById("barra-acessivel");
+      const barraTextoInterno = document.getElementById("barra-texto-interno");
+      barraAcessivel.setAttribute("aria-valuenow", String(Math.round(percentagemExacta)));
+      barraAcessivel.dataset.proporcao = String(percentagemExacta / 100);
+      barraTextoInterno.textContent = percentagemTexto;
+
+      // Dados do Pagamento por Referência Multicaixa
+      document.getElementById("modal-entidade").textContent = CONFIGURACAO.entidadeMulticaixa;
+      document.getElementById("modal-referencia").textContent = CONFIGURACAO.referenciaMulticaixa;
+      const parceiroEl = document.getElementById("modal-parceiro-nome");
+      if (parceiroEl) parceiroEl.textContent = CONFIGURACAO.parceiroPagamento;
+
+      // Mural de Solidariedade (mantém apenas as mensagens definidas em CONFIGURACAO.ultimasDoacoes)
+      const listaEl = document.getElementById("lista-doacoes");
+      if (listaEl) {
+        listaEl.innerHTML = "";
+        CONFIGURACAO.ultimasDoacoes.forEach(function (item, indice) {
+          const cartao = document.createElement("article");
+          cartao.className = "cartao-doador revelar";
+
+          const iniciais = obterIniciais(item.nome);
+          const avatarEscuro = indice % 2 === 1 ? " escuro" : "";
+
+          cartao.innerHTML =
+            '<div class="doador-topo">' +
+              '<div class="doador-identidade">' +
+                '<div class="doador-avatar' + avatarEscuro + '" aria-hidden="true"></div>' +
+                '<div class="doador-nome"></div>' +
+              '</div>' +
+              '<div class="doador-valor tabular"></div>' +
+            '</div>' +
+            '<p class="doador-mensagem"></p>' +
+            '<div class="doador-rodape">' +
+              '<span class="doador-confirmado">✓ Confirmado</span>' +
+              '<span class="doador-ref"></span>' +
+            '</div>';
+
+          const avatarEl = cartao.querySelector(".doador-avatar");
+          if (item.fotoUrl && item.fotoUrl.trim() !== "") {
+            const avatarImg = document.createElement("img");
+            avatarImg.loading = "lazy";
+            avatarImg.decoding = "async";
+            avatarImg.src = item.fotoUrl.trim();
+            avatarImg.alt = item.nome || "Doador";
+            if (item.focoTopo) avatarImg.classList.add("foco-topo");
+            avatarImg.onerror = function () {
+              avatarImg.remove();
+              avatarEl.textContent = iniciais;
+            };
+            avatarEl.appendChild(avatarImg);
+          } else {
+            avatarEl.textContent = iniciais;
+          }
+          cartao.querySelector(".doador-nome").textContent = item.nome || "Anónimo";
+          cartao.querySelector(".doador-valor").textContent = formatarKzPonto(item.valorKz);
+          cartao.querySelector(".doador-mensagem").textContent = "“" + (item.mensagem || "Força para a Mãezinha!") + "”";
+          cartao.querySelector(".doador-ref").textContent = item.ref || ("REF-0" + (indice + 1));
+
+          listaEl.appendChild(cartao);
+        });
+      }
+
+      // Rodapé
+      document.getElementById("rodape-nome").textContent = CONFIGURACAO.responsavelNome;
+      document.getElementById("rodape-cidade").textContent = CONFIGURACAO.responsavelCidade;
+
+      atualizarValorSeleccionado(null);
+    }
+
+    /* ========================================================================
+       DOAÇÃO: VALORES RÁPIDOS, PAINEL DE TRANSFERÊNCIA E COMPROVATIVO
+       ======================================================================== */
+    let valorSeleccionadoKz = null;
+    let valorConfirmadoPeloLead = false;
+
+    function atualizarValorSeleccionado(valorKz) {
+      const temValorValido = Boolean(valorKz && Number(valorKz) > 0);
+      valorSeleccionadoKz = temValorValido ? Number(valorKz) : null;
+      valorConfirmadoPeloLead = temValorValido;
+
+      document.getElementById("valor-topo-display").textContent = temValorValido
+        ? formatarKzEspaco(valorSeleccionadoKz)
+        : "Escolha o valor";
+      document.getElementById("valor-seleccionado-display").textContent = temValorValido
+        ? formatarKzEspaco(valorSeleccionadoKz)
+        : "Por escolher";
+      document.getElementById("modal-valor").textContent = temValorValido
+        ? formatarKzEspaco(valorSeleccionadoKz)
+        : "Qualquer valor";
+
+      const avisoEl = document.getElementById("aviso-seleccao-valor");
+      if (avisoEl && temValorValido) {
+        avisoEl.hidden = true;
+      }
+
+      window.CAMPANHA_SELECCAO = {
+        valorKz: valorSeleccionadoKz
+      };
+    }
+
+    function configurarDoacao() {
+      const botoes = document.querySelectorAll(".btn-valor");
+      const btnOutro = document.getElementById("btn-outro-valor");
+      const campoOutro = document.getElementById("campo-outro-valor");
+      const inputOutro = document.getElementById("input-outro-valor");
+      const btnMostrarDados = document.getElementById("btn-mostrar-dados");
+      const seccaoComoDoar = document.getElementById("como-doar");
+      const cartaoDoacao = seccaoComoDoar ? seccaoComoDoar.querySelector(".cartao-doacao") : null;
+      const avisoSeleccao = document.getElementById("aviso-seleccao-valor");
+      const modalPagamento = document.getElementById("modal-pagamento");
+      const btnFecharModal = document.getElementById("modal-fechar-btn");
+      let timerDestaqueId = null;
+
+      function abrirModalPagamento() {
+        modalPagamento.classList.add("aberto");
+        modalPagamento.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function fecharModalPagamento() {
+        modalPagamento.classList.remove("aberto");
+        modalPagamento.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      function irParaSeleccaoDeValor() {
+        if (seccaoComoDoar) {
+          seccaoComoDoar.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        if (avisoSeleccao) {
+          avisoSeleccao.hidden = false;
+        }
+        if (cartaoDoacao) {
+          cartaoDoacao.classList.add("destaque-seleccao");
+          if (timerDestaqueId) clearTimeout(timerDestaqueId);
+          timerDestaqueId = setTimeout(function () {
+            cartaoDoacao.classList.remove("destaque-seleccao");
+          }, 1400);
+        }
+        if (campoOutro.classList.contains("visivel")) {
+          inputOutro.focus();
+        }
+      }
+
+      function aoClicarBotaoDoar(e) {
+        if (e) e.preventDefault();
+        if (valorConfirmadoPeloLead && valorSeleccionadoKz > 0) {
+          abrirModalPagamento();
+        } else {
+          irParaSeleccaoDeValor();
+        }
+      }
+
+      botoes.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          botoes.forEach(function (b) { b.classList.remove("activo"); });
+          btn.classList.add("activo");
+          campoOutro.classList.remove("visivel");
+          atualizarValorSeleccionado(Number(btn.dataset.valor));
+        });
+      });
+
+      btnOutro.addEventListener("click", function () {
+        botoes.forEach(function (b) { b.classList.remove("activo"); });
+        campoOutro.classList.add("visivel");
+        inputOutro.focus();
+        const val = Number(inputOutro.value);
+        atualizarValorSeleccionado(val > 0 ? val : null);
+      });
+
+      inputOutro.addEventListener("input", function () {
+        const val = Number(inputOutro.value);
+        atualizarValorSeleccionado(val > 0 ? val : null);
+      });
+
+      // Todos os botões de doar da página (secções, barra fixa, navegação e cartão principal)
+      btnMostrarDados.addEventListener("click", aoClicarBotaoDoar);
+      document.querySelectorAll('a[href="#como-doar"]').forEach(function (linkDoar) {
+        linkDoar.addEventListener("click", aoClicarBotaoDoar);
+      });
+
+      btnFecharModal.addEventListener("click", fecharModalPagamento);
+
+      modalPagamento.addEventListener("click", function (e) {
+        if (e.target === modalPagamento) {
+          fecharModalPagamento();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modalPagamento.classList.contains("aberto")) {
+          fecharModalPagamento();
+        }
+      });
+    }
+
+    /* ========================================================================
+       BOTÕES COPIAR COM FEEDBACK
+       ======================================================================== */
+    function copiarTexto(texto, botao, labelOriginal, labelSucesso) {
+      const labelEl = botao.querySelector(".copiar-label");
+      function confirmar() {
+        if (labelEl) {
+          labelEl.textContent = labelSucesso;
+        } else {
+          botao.textContent = labelSucesso;
+        }
+        botao.classList.add("copiado");
+        setTimeout(function () {
+          if (labelEl) {
+            labelEl.textContent = labelOriginal;
+          } else {
+            botao.textContent = labelOriginal;
+          }
+          botao.classList.remove("copiado");
+        }, 2000);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(confirmar).catch(function () {
+          copiarFallback(texto, confirmar);
+        });
+      } else {
+        copiarFallback(texto, confirmar);
+      }
+    }
+
+    function copiarFallback(texto, aoConcluir) {
+      const temp = document.createElement("textarea");
+      temp.value = texto;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.focus();
+      temp.select();
+      try {
+        document.execCommand("copy");
+        aoConcluir();
+      } catch (e) {}
+      document.body.removeChild(temp);
+    }
+
+    function configurarBotoesCopiar() {
+      document.querySelectorAll(".btn-copiar, .btn-copiar-modal").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const alvo = document.getElementById(btn.dataset.copiar);
+          if (alvo) copiarTexto(alvo.textContent.trim(), btn, "Copiar", "Copiado ✓");
+        });
+      });
+    }
+
+    /* ========================================================================
+       HISTÓRIA EXPANSÍVEL + FAQ
+       ======================================================================== */
+    function configurarHistoriaEFaq() {
+      const btnHistoria = document.getElementById("btn-ler-historia");
+      const boxHistoria = document.getElementById("historia-texto");
+
+      btnHistoria.addEventListener("click", function () {
+        const recolhida = boxHistoria.classList.toggle("recolhida");
+        btnHistoria.setAttribute("aria-expanded", String(!recolhida));
+        btnHistoria.querySelector("span").textContent = recolhida
+          ? "Ler a história completa"
+          : "Ocultar história";
+      });
+
+      document.querySelectorAll(".faq-pergunta").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const item = btn.closest(".faq-item");
+          const aberto = item.classList.toggle("aberto");
+          btn.setAttribute("aria-expanded", String(aberto));
+        });
+      });
+    }
+
+    /* ========================================================================
+       ANIMAÇÕES AO SCROLL & BARRA FIXA MOBILE
+       ======================================================================== */
+    function configurarScroll() {
+      const elementos = document.querySelectorAll(".revelar");
+      const barraPreenchimento = document.getElementById("barra-preenchimento");
+      const barraAcessivel = document.getElementById("barra-acessivel");
+
+      if ("IntersectionObserver" in window) {
+        const obs = new IntersectionObserver(
+          function (entradas) {
+            entradas.forEach(function (entrada) {
+              if (entrada.isIntersecting) {
+                entrada.target.classList.add("visivel");
+                if (barraPreenchimento && barraAcessivel && entrada.target.contains(barraPreenchimento)) {
+                  const prop = barraAcessivel.dataset.proporcao || "0";
+                  barraPreenchimento.style.transform = "scaleX(" + prop + ")";
+                }
+                obs.unobserve(entrada.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+
+        elementos.forEach(function (el) { obs.observe(el); });
+      } else {
+        elementos.forEach(function (el) { el.classList.add("visivel"); });
+        if (barraPreenchimento && barraAcessivel) {
+          barraPreenchimento.style.transform = "scaleX(" + (barraAcessivel.dataset.proporcao || "0") + ")";
+        }
+      }
+    }
+
+    /* ========================================================================
+       INICIALIZAÇÃO
+       ======================================================================== */
+    document.addEventListener("DOMContentLoaded", function () {
+      aplicarConfiguracao();
+      configurarDoacao();
+      configurarBotoesCopiar();
+      configurarHistoriaEFaq();
+      configurarScroll();
+    });
+  </script>
+  <script type="module" src="/src/donationsLive.ts"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+{
+  "entities": {
+    "Donation": {
+      "title": "Donation",
+      "description": "Registo real de uma doação para a campanha da Mãezinha",
+      "type": "object",
+      "properties": {
+        "nome": {
+          "type": "string",
+          "description": "Nome do doador (opcional; vazio significa Anónimo)",
+          "maxLength": 80
+        },
+        "valor": {
+          "type": "number",
+          "description": "Valor da doação em Kwanzas"
+        },
+        "mensagem": {
+          "type": "string",
+          "description": "Mensagem de apoio opcional exibida no mural",
+          "maxLength": 280
+        },
+        "referencia": {
+          "type": "string",
+          "description": "Referência interna da doação",
+          "maxLength": 32
+        },
+        "confirmada": {
+          "type": "boolean",
+          "description": "Estado de confirmação da doação pelo administrador"
+        },
+        "criadoEm": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data e hora de criação no servidor"
+        },
+        "confirmadaEm": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data e hora em que a doação foi confirmada no servidor"
+        },
+        "atualizadoEm": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data e hora da última actualização no servidor"
+        },
+        "criadoPorUid": {
+          "type": "string",
+          "description": "UID do administrador que registou a doação",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "valor",
+        "confirmada",
+        "criadoEm",
+        "atualizadoEm",
+        "criadoPorUid"
+      ]
+    },
+    "Comprovativo": {
+      "title": "Comprovativo",
+      "description": "Registo de comprovativo de pagamento carregado por um doador para verificação do administrador",
+      "type": "object",
+      "properties": {
+        "nome": {
+          "type": "string",
+          "description": "Nome do doador (opcional; vazio significa Anónimo)",
+          "maxLength": 80
+        },
+        "valor": {
+          "type": "number",
+          "description": "Valor da contribuição em Kwanzas"
+        },
+        "referencia": {
+          "type": "string",
+          "description": "Referência Multicaixa ou número de operação (opcional)",
+          "maxLength": 32
+        },
+        "mensagem": {
+          "type": "string",
+          "description": "Mensagem de apoio opcional",
+          "maxLength": 280
+        },
+        "ficheiroNome": {
+          "type": "string",
+          "description": "Nome do ficheiro do comprovativo carregado",
+          "maxLength": 160
+        },
+        "ficheiroTipo": {
+          "type": "string",
+          "description": "Tipo MIME validado (application/pdf, image/jpeg, image/png, image/webp)",
+          "enum": [
+            "application/pdf",
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        "ficheiroTamanhoBytes": {
+          "type": "number",
+          "description": "Tamanho do ficheiro carregado em bytes (máximo 5 MB)"
+        },
+        "estado": {
+          "type": "string",
+          "description": "Estado da análise pelo administrador",
+          "enum": [
+            "pendente",
+            "confirmado",
+            "rejeitado"
+          ]
+        },
+        "criadoEm": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data e hora da submissão no servidor"
+        },
+        "atualizadoEm": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data e hora da última actualização no servidor"
+        }
+      },
+      "required": [
+        "valor",
+        "ficheiroNome",
+        "ficheiroTipo",
+        "ficheiroTamanhoBytes",
+        "estado",
+        "criadoEm",
+        "atualizadoEm"
+      ]
+    },
+    "CampaignConfig": {
+      "title": "CampaignConfig",
+      "description": "Estado base e meta da campanha sincronizados em tempo real",
+      "type": "object",
+      "properties": {
+        "baseArrecadadoKz": {
+          "type": "number",
+          "description": "Saldo base arrecadado anteriormente em Kwanzas"
+        },
+        "baseDoadores": {
+          "type": "number",
+          "description": "Número base de doadores anteriores"
+        },
+        "metaKz": {
+          "type": "number",
+          "description": "Meta total da campanha em Kwanzas"
+        },
+        "atualizadoEm": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data e hora da última actualização no servidor"
+        }
+      },
+      "required": [
+        "baseArrecadadoKz",
+        "baseDoadores",
+        "metaKz",
+        "atualizadoEm"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Administrador autorizado a gerir e confirmar doações",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email verificado do administrador",
+          "maxLength": 120
+        },
+        "criadoEm": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data e hora de criação"
+        }
+      },
+      "required": [
+        "email",
+        "criadoEm"
+      ]
+    }
+  },
+  "firestore": {
+    "/doacoes/{doacaoId}": {
+      "schema": {
+        "$ref": "#/entities/Donation"
+      },
+      "description": "Colecção de doações reais da campanha (público lê apenas confirmada == true)"
+    },
+    "/comprovativos/{comprovativoId}": {
+      "schema": {
+        "$ref": "#/entities/Comprovativo"
+      },
+      "description": "Comprovativos carregados pelos doadores (apenas criação pública validada; leitura/actualização exclusiva do administrador)"
+    },
+    "/campanha/{configId}": {
+      "schema": {
+        "$ref": "#/entities/CampaignConfig"
+      },
+      "description": "Configuração pública do saldo base e meta (documento estado)"
+    },
+    "/admins/{uid}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Lista de administradores autorizados"
+    }
+  }
+}
